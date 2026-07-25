@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PublishPulse | Content Calendar & LinkedIn Publisher</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">PublishPulse</span>
+                    <span class="brand-tag">LinkedIn Calendar</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    <span>Overview</span>
+                </button>
+                <button class="nav-item" data-tab="library">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>Content Library</span>
+                    <span class="badge" id="library-count-badge">0</span>
+                </button>
+                <button class="nav-item" data-tab="calendar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>Monthly Calendar</span>
+                </button>
+                <button class="nav-item" data-tab="scheduled">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>Scheduled Queue</span>
+                    <span class="badge warning" id="scheduled-count-badge">0</span>
+                </button>
+                <button class="nav-item" data-tab="topics">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                    <span>Topic Manager</span>
+                </button>
+                <button class="nav-item" data-tab="history">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    <span>Publishing History</span>
+                </button>
+                <button class="nav-item" data-tab="analytics">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Analytics</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="linkedin-account">
+                    <div class="account-avatar">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="User Avatar" id="account-avatar-img">
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="account-info">
+                        <span class="account-name">Sarah Jenkins</span>
+                        <span class="account-role">LinkedIn API Connected</span>
+                    </div>
+                </div>
+                <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme">
+                    <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <button class="mobile-toggle-btn" id="sidebar-toggle-btn" title="Toggle Navigation Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="header-search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="global-search" placeholder="Search articles, topics, or scheduled posts...">
+                </div>
+
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="btn-export-data" title="Export Backup JSON">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Export</span>
+                    </button>
+                    <button class="btn btn-secondary" id="btn-quick-upload">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Import Article</span>
+                    </button>
+                    <button class="btn btn-primary" id="btn-new-article">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Create Post</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Wrapper -->
+            <div class="view-content">
+
+                <!-- 1. DASHBOARD OVERVIEW TAB -->
+                <section class="tab-view active" id="view-dashboard">
+                    <div class="view-header">
+                        <div>
+                            <h1>Content Dashboard</h1>
+                            <p class="subtitle">Overview of your LinkedIn publishing pipeline & topic analytics.</p>
+                        </div>
+                        <div class="status-pill success">
+                            <span class="dot"></span> LinkedIn API Connected
+                        </div>
+                    </div>
+
+                    <!-- Metrics Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Articles</span>
+                                <span class="stat-value" id="stat-total-articles">0</span>
+                                <span class="stat-trend positive">↑ Ready to publish</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Scheduled Posts</span>
+                                <span class="stat-value" id="stat-scheduled-posts">0</span>
+                                <span class="stat-trend neutral">Next post in 2 days</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Published Posts</span>
+                                <span class="stat-value" id="stat-published-posts">0</span>
+                                <span class="stat-trend positive">+24.5% engagement</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Duplicate Alerts</span>
+                                <span class="stat-value" id="stat-duplicate-alerts">0</span>
+                                <span class="stat-trend warning">Topic shield active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Columns Layout -->
+                    <div class="dashboard-grid">
+                        <!-- Upcoming Queue Section -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3>Upcoming LinkedIn Posts</h3>
+                                <button class="btn btn-text" data-switch-tab="scheduled">View Queue →</button>
+                            </div>
+                            <div class="panel-body" id="dashboard-queue-list">
+                                <!-- Dynamic items rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Active Topics & Duplicate Status -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3>Topic Cooldown Tracker</h3>
+                                <button class="btn btn-text" data-switch-tab="topics">Manage Topics →</button>
+                            </div>
+                            <div class="panel-body" id="dashboard-topic-list">
+                                <!-- Dynamic items rendered via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. CONTENT LIBRARY TAB -->
+                <section class="tab-view" id="view-library">
+                    <div class="view-header">
+                        <div>
+                            <h1>Content Library</h1>
+                            <p class="subtitle">Organize, edit, tag, and schedule articles for LinkedIn publishing.</p>
+                        </div>
+                        <div class="filter-group">
+                            <select id="library-sort-filter" class="form-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="title">Title A-Z</option>
+                                <option value="wordCount">Word Count</option>
+                            </select>
+                            <select id="library-topic-filter" class="form-select">
+                                <option value="all">All Topics</option>
+                            </select>
+                            <select id="library-status-filter" class="form-select">
+                                <option value="all">All Statuses</option>
+                                <option value="Draft">Draft</option>
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="Published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="articles-grid" id="articles-container">
+                        <!-- Dynamic article cards -->
+                    </div>
+                </section>
+
+                <!-- 3. MONTHLY CALENDAR TAB -->
+                <section class="tab-view" id="view-calendar">
+                    <div class="view-header">
+                        <div class="calendar-controls">
+                            <button class="btn btn-icon" id="cal-prev-month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                            <h1 id="calendar-month-title">July 2026</h1>
+                            <button class="btn btn-icon" id="cal-next-month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                            <button class="btn btn-secondary btn-sm" id="cal-today-btn">Today</button>
+                        </div>
+                        <div class="calendar-legend">
+                            <span class="legend-item"><span class="legend-dot draft"></span> Draft</span>
+                            <span class="legend-item"><span class="legend-dot scheduled"></span> Scheduled</span>
+                            <span class="legend-item"><span class="legend-dot published"></span> Published</span>
+                        </div>
+                    </div>
+
+                    <div class="calendar-wrapper">
+                        <div class="calendar-header-days">
+                            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                        </div>
+                        <div class="calendar-grid-days" id="calendar-grid">
+                            <!-- Cells generated dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. SCHEDULED QUEUE TAB -->
+                <section class="tab-view" id="view-scheduled">
+                    <div class="view-header">
+                        <div>
+                            <h1>Scheduled Posts Queue</h1>
+                            <p class="subtitle">Posts queued up for LinkedIn Posts API automated publication.</p>
+                        </div>
+                    </div>
+
+                    <div class="queue-container" id="scheduled-queue-container">
+                        <!-- Dynamic items -->
+                    </div>
+                </section>
+
+                <!-- 5. TOPIC MANAGER TAB -->
+                <section class="tab-view" id="view-topics">
+                    <div class="view-header">
+                        <div>
+                            <h1>Topic Management & Anti-Duplicate Shield</h1>
+                            <p class="subtitle">Prevent repetitive content on LinkedIn with automated topic frequency rules.</p>
+                        </div>
+                        <button class="btn btn-secondary" id="btn-add-topic">+ Add Custom Topic</button>
+                    </div>
+
+                    <div class="topic-grid" id="topics-dashboard-container">
+                        <!-- Dynamic topic cards -->
+                    </div>
+                </section>
+
+                <!-- 6. PUBLISHING HISTORY TAB -->
+                <section class="tab-view" id="view-history">
+                    <div class="view-header">
+                        <div>
+                            <h1>Publishing History</h1>
+                            <p class="subtitle">Log of articles published to LinkedIn with simulated performance metrics.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Article Title</th>
+                                    <th>Topic</th>
+                                    <th>Published Date</th>
+                                    <th>LinkedIn Post ID</th>
+                                    <th>Impressions</th>
+                                    <th>Reactions</th>
+                                    <th>Comments</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 7. ANALYTICS TAB -->
+                <section class="tab-view" id="view-analytics">
+                    <div class="view-header">
+                        <div>
+                            <h1>Analytics & Performance Dashboard</h1>
+                            <p class="subtitle">Detailed insights on posting frequency, engagement trends, and top topics.</p>
+                        </div>
+                    </div>
+                    <div id="analytics-container">
+                        <!-- Rendered by analytics.js -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL 1: Create / Edit Article & Schedule Modal -->
+    <div class="modal-overlay" id="article-modal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h2 id="article-modal-title">Create New Article</h2>
+                <button class="modal-close" data-close-modal="article-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="article-form">
+                    <input type="hidden" id="article-id">
+                    
+                    <div class="form-group">
+                        <label for="article-title">Article Title *</label>
+                        <input type="text" id="article-title" class="form-control" placeholder="e.g. 5 Principles of Modular Architecture in Web Apps" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="article-topic">Topic Category *</label>
+                            <select id="article-topic" class="form-select" required>
+                                <!-- Dynamic topics loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="article-tags">Tags (comma separated)</label>
+                            <input type="text" id="article-tags" class="form-control" placeholder="e.g. WebDev, Architecture, Coding">
+                        </div>
+                    </div>
+
+                    <!-- Duplicate Topic Warning Banner -->
+                    <div class="topic-warning-banner hidden" id="duplicate-topic-alert">
+                        <div class="warning-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        </div>
+                        <div class="warning-text">
+                            <strong>Topic Cooldown Warning!</strong>
+                            <p id="duplicate-warning-msg">You have recently scheduled/published a post in this topic.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="article-content">Article Content / LinkedIn Post Text *</label>
+                        <textarea id="article-content" class="form-control text-area-lg" rows="8" placeholder="Write your full article or LinkedIn post copy here..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="article-scheduled-date">Schedule Publish Date & Time</label>
+                            <input type="datetime-local" id="article-scheduled-date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="article-status">Status</label>
+                            <select id="article-status" class="form-select">
+                                <option value="Draft">Draft</option>
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="Published">Published</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-preview-linkedin">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span>LinkedIn Live Preview</span>
+                </button>
+                <div class="right-buttons">
+                    <button class="btn btn-text" data-close-modal="article-modal">Cancel</button>
+                    <button class="btn btn-primary" id="btn-save-article">Save Article</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: LinkedIn Live Feed Preview Simulator -->
+    <div class="modal-overlay" id="linkedin-preview-modal">
+        <div class="modal-card modal-md">
+            <div class="modal-header">
+                <h2>LinkedIn Post Preview Simulator</h2>
+                <button class="modal-close" data-close-modal="linkedin-preview-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Device View Switcher -->
+                <div class="device-switcher">
+                    <button class="device-btn active" data-device="desktop">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        <span>Desktop</span>
+                    </button>
+                    <button class="device-btn" data-device="mobile">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                        <span>Mobile</span>
+                    </button>
+                </div>
+
+                <!-- Simulated LinkedIn Post Card -->
+                <div class="linkedin-feed-card desktop-view" id="linkedin-card-preview">
+                    <div class="linkedin-card-header">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="li-avatar">
+                        <div class="li-author">
+                            <div class="li-name-row">
+                                <span class="li-name">Sarah Jenkins</span>
+                                <span class="li-connection">• 1st</span>
+                            </div>
+                            <span class="li-title">Senior Tech Lead & Content Creator</span>
+                            <span class="li-time">Just now • <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></span>
+                        </div>
+                        <button class="li-dots">•••</button>
+                    </div>
+
+                    <div class="linkedin-card-content">
+                        <p id="li-preview-text">Post text content will display here...</p>
+                        <div class="li-see-more">...see more</div>
+                    </div>
+
+                    <div class="linkedin-card-hashtags" id="li-preview-hashtags">
+                        <!-- Auto generated tags -->
+                    </div>
+
+                    <div class="linkedin-card-stats">
+                        <span class="li-reactions-icons">👍 💡 ❤️</span>
+                        <span class="li-reactions-count">Sarah Jenkins and 42 others</span>
+                        <span class="li-comments-count">12 comments</span>
+                    </div>
+
+                    <div class="linkedin-card-actions">
+                        <button class="li-action-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg> <span>Like</span></button>
+                        <button class="li-action-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> <span>Comment</span></button>
+                        <button class="li-action-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg> <span>Repost</span></button>
+                        <button class="li-action-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> <span>Send</span></button>
+                    </div>
+                </div>
+
+                <!-- Stats summary below card -->
+                <div class="li-character-count">
+                    <span id="li-char-count">0</span> / 3000 characters
+                    <span class="char-bar"><span class="char-fill" id="li-char-fill"></span></span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:0.5rem;">
+                    <span>Reading time: <strong id="li-read-time" style="color:var(--text-primary);">1 min</strong></span>
+                    <span>Estimated Reach: <strong id="li-estimated-reach" style="color:var(--text-primary);">~1,200</strong></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-text" data-close-modal="linkedin-preview-modal">Back to Edit</button>
+                <button class="btn btn-success" id="btn-publish-direct">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    <span>Publish to LinkedIn Now</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: File Import / Upload Modal -->
+    <div class="modal-overlay" id="upload-modal">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h2>Import Article File</h2>
+                <button class="modal-close" data-close-modal="upload-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-dropzone" id="file-dropzone">
+                    <div class="drop-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    </div>
+                    <h4>Drag & Drop your article file (.txt, .md)</h4>
+                    <p>or click to browse from computer</p>
+                    <input type="file" id="file-input" accept=".txt,.md,.markdown" class="hidden-file-input">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Custom Topic Modal -->
+    <div class="modal-overlay" id="topic-modal">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h2>Add Custom Topic Category</h2>
+                <button class="modal-close" data-close-modal="topic-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="topic-form">
+                    <div class="form-group">
+                        <label for="topic-name-input">Topic Name *</label>
+                        <input type="text" id="topic-name-input" class="form-control" placeholder="e.g. Cloud Security & Compliance" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="topic-cooldown-input">Cooldown Period (Days) *</label>
+                        <input type="number" id="topic-cooldown-input" class="form-control" min="1" max="30" value="4" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="topic-desc-input">Description</label>
+                        <textarea id="topic-desc-input" class="form-control" rows="3" placeholder="Brief description of this content bucket..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-text" data-close-modal="topic-modal">Cancel</button>
+                <button class="btn btn-primary" id="btn-save-topic">Create Topic</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Toast Notification Popup -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modular JavaScript Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/topicEngine.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/linkedinPreview.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
