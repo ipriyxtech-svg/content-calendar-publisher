@@ -1,193 +1,392 @@
-# PublishPulse — Content Calendar & LinkedIn Publisher
+<div align="center">
 
-> A modern, full-featured **SPA (Single Page Application)** to organize articles, schedule LinkedIn posts, prevent duplicate topic overlap, and analyze publishing performance — all without a backend.
+# 🚀 PublishPulse
 
-![PublishPulse](https://img.shields.io/badge/PublishPulse-v2.0.0-6366f1?style=for-the-badge)
-![Stack](https://img.shields.io/badge/Stack-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-06b6d4?style=for-the-badge)
-![LocalStorage](https://img.shields.io/badge/Storage-LocalStorage-10b981?style=for-the-badge)
-![Responsive](https://img.shields.io/badge/Design-Mobile%20First-f59e0b?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-8b5cf6?style=for-the-badge)
+### Content Calendar • LinkedIn Publisher • Analytics Dashboard
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1200&color=00E5FF&center=true&vCenter=true&width=950&lines=PublishPulse;Content+Calendar+Platform;LinkedIn+Publisher;Duplicate+Detection+Engine;Analytics+Dashboard;Built+by+Priyanshu+Rai"/>
+
+<br>
+
+<img src="https://img.shields.io/github/stars/ipriyxtech-svg/content-calendar-publisher?style=for-the-badge"/>
+<img src="https://img.shields.io/github/forks/ipriyxtech-svg/content-calendar-publisher?style=for-the-badge"/>
+<img src="https://img.shields.io/github/license/ipriyxtech-svg/content-calendar-publisher?style=for-the-badge"/>
+<img src="https://img.shields.io/github/last-commit/ipriyxtech-svg/content-calendar-publisher?style=for-the-badge"/>
+
+<br><br>
+
+<img src="https://skillicons.dev/icons?i=html,css,javascript,git,github,vscode"/>
+
+</div>
 
 ---
 
-## 🚀 Quick Start
+# 📖 About
 
-```bash
-# Option 1: Python HTTP server (recommended)
-python -m http.server 3000
+**PublishPulse** is a modern enterprise-grade **Content Calendar & LinkedIn Publishing Platform** built entirely with **Vanilla JavaScript**, **HTML5**, and **CSS3**.
 
-# Option 2: Node.js
-npx serve .
+The application helps content creators, marketers, and businesses organize articles, schedule LinkedIn posts, prevent duplicate topics using NLP-inspired algorithms, and monitor publishing performance through an analytics dashboard—all without requiring a backend server.
 
-# Option 3: VS Code Live Server Extension
-# Right-click index.html → "Open with Live Server"
+---
+
+# ✨ Key Features
+
+## 📊 Dashboard
+
+- Real-time Statistics
+- Upcoming Publishing Queue
+- Topic Cooldown Tracker
+- Active Duplicate Alerts
+
+---
+
+## 📚 Content Library
+
+- Create Articles
+- Edit Articles
+- Delete Articles
+- Search Articles
+- Filter by Status
+- Sort by Date
+- Sort by Title
+- Sort by Word Count
+- Draft Auto Save
+- Markdown Import
+- TXT Import
+
+---
+
+## 🛡 Duplicate Detection Engine
+
+- Exact Title Detection
+- Jaccard Similarity
+- Character Bigram Matching
+- Stop-word Normalization
+- Duplicate Risk Score
+- Smart Topic Suggestions
+- Automatic Cooldown Validation
+
+---
+
+## 📅 Interactive Calendar
+
+- Monthly Calendar
+- Dynamic Current Date
+- Event Indicators
+- Schedule by Clicking Date
+- Previous / Next Navigation
+- Today Shortcut
+
+---
+
+## ⏰ Publishing Queue
+
+- Upcoming Posts
+- Preview LinkedIn Post
+- Publish Simulation
+- Chronological Scheduling
+
+---
+
+## 🏷 Topic Manager
+
+- Topic CRUD
+- Topic Statistics
+- Topic Cooldown
+- Published Count
+- Engagement Statistics
+- Custom Categories
+
+---
+
+## 📜 Publishing History
+
+- Audit Logs
+- LinkedIn Post IDs
+- Publish Date
+- Impressions
+- Reactions
+- Comments
+- Preview Published Posts
+
+---
+
+## 📈 Analytics Dashboard
+
+- Engagement Charts
+- Performance Comparison
+- Topic Rankings
+- Activity Timeline
+- Publishing Statistics
+
+---
+
+# 🧠 Smart Algorithms
+
+### Duplicate Detection
+
+- Jaccard Similarity
+- Character Bigram Matching
+- Exact Title Blocking
+- NLP-inspired Text Comparison
+
+Example
+
+```text
+Similarity Score
+
+=
+
+60% Word Similarity
+
++
+
+40% Bigram Similarity
+
+>
+
+85%
+
+=
+
+Duplicate
 ```
 
-Then open **[http://localhost:3000](http://localhost:3000)** in your browser.
+---
 
-> ✅ No build step, no npm install, no backend required.
+# 🛠 Tech Stack
+
+### Frontend
+
+- HTML5
+- CSS3
+- Vanilla JavaScript ES6
+
+### Storage
+
+- Browser LocalStorage
+
+### Design
+
+- Glassmorphism
+- CSS Variables
+- Responsive Layout
 
 ---
 
-## 📌 Tech Stack
+# 🏗 Architecture
 
-| Layer | Technology |
-|---|---|
-| Structure | HTML5 (Semantic) |
-| Styling | CSS3 (Custom Properties, Glassmorphism, Animations) |
-| Logic | Vanilla JavaScript ES6+ (IIFE Modules) |
-| Persistence | Browser LocalStorage |
-| Fonts | Google Fonts — Inter, Outfit |
-| Icons | SVG inline icons |
+```text
+User
 
----
+│
 
-## 🌟 Features
+▼
 
-### 1. 📊 Overview Dashboard
-- **Real-time Stat Cards**: Total articles, scheduled posts, published, and active duplicate alerts
-- **Upcoming Queue**: Next 3 scheduled LinkedIn posts with 1-click preview
-- **Topic Cooldown Tracker**: Visual badges showing cooldown timers and readiness status
+Dashboard
 
-### 2. 📚 Content Library
-- **Search + Filter**: By topic, status (Draft / Scheduled / Published), and keyword
-- **Sort Options**: Newest, Oldest, Title A–Z, Word Count
-- **Strict Duplicate Prevention**: Blocks duplicate title (exact) or >85% similar content using Jaccard + Bigram NLP
-- **Draft Autosave**: Automatically saves incomplete articles to LocalStorage as you type
-- **File Import**: Upload `.txt` or `.md` files with automated title extraction + duplicate check before import
-- **CRUD**: Create, edit, delete articles with article form modal
+│
 
-### 3. 🛡️ Duplicate Topic Shield Engine
-- **Fuzzy Matching**: Jaccard Similarity + Character Bigrams + Stop-word normalization
-- **Cooldown Rules**: Warning if same topic is scheduled within cooldown window (3–7 days)
-- **Risk Score**: Numeric % risk shown in the warning alert
-- **Smart Suggestions**: Alternate post date after cooldown + alternative topic suggestions
+▼
 
-### 4. 📅 Interactive Monthly Calendar
-- **Real System Date**: Calendar always shows the actual current month (no hardcoded dates)
-- **Event Dots**: Color-coded by status — Scheduled (blue), Published (green), Draft (grey)
-- **Month Navigation**: Prev/Next/Today buttons
-- **Click to Schedule**: Click any day cell `+` button → opens article modal prefilled with that date
+Content Library
 
-### 5. ⏰ Scheduled Queue
-- **Chronological List**: All scheduled posts sorted by upcoming date/time
-- **Inline Actions**: Preview Post (LinkedIn modal) or Publish Now (simulates API call)
+│
 
-### 6. 🏷️ Topic Manager (Anti-Duplicate Shield)
-- **Topic Cards**: Shows each topic's cooldown setting, article count, published count, and avg engagement
-- **+ Add Custom Topic**: Create new topic categories with custom name, cooldown period, and description
-- **Persistent Topics**: Custom topics stored in memory and available across all dropdowns
+▼
 
-### 7. 📜 Publishing History
-- **Full Audit Log**: All published articles with date, LinkedIn Post ID, impressions, reactions, and comments
-- **Simulated Metrics**: Realistic engagement metrics generated on publish
-- **Preview Button**: Re-open LinkedIn preview card for any historical post
+Topic Engine
 
-### 8. 📈 Analytics Dashboard
-- **Performance Charts**: CSS bar charts for impressions and engagement per article
-- **Topic Performance**: Top performing content categories ranked by avg engagement
-- **Activity Log**: Recent publishing actions timeline
+│
 
----
+▼
 
-## 📁 Project Structure
+Calendar
 
+│
+
+▼
+
+Analytics
+
+│
+
+▼
+
+LocalStorage
 ```
+
+---
+
+# 📂 Project Structure
+
+```text
 content-calendar-publisher/
-├── index.html              # SPA shell — all views, modals, navigation
-├── styles.css              # Full design system (dark/light theme, glassmorphism, responsive)
-├── app.js                  # Main application controller — state, events, all views
+
+├── index.html
+├── styles.css
+├── app.js
+├── LICENSE
+├── README.md
+
 ├── js/
-│   ├── storage.js          # LocalStorage CRUD + JSON export/import
-│   ├── utils.js            # Formatters, ID generator, word count, metrics
-│   ├── ui.js               # Modal, tabs, toast, theme, keyboard shortcuts, mobile sidebar
-│   ├── topicEngine.js      # Topic CRUD, duplicate check, Jaccard+Bigram similarity
-│   ├── library.js          # Article card rendering, file upload parser, autosave
-│   ├── calendar.js         # Monthly calendar grid, real date, event rendering
-│   ├── linkedinPreview.js  # LinkedIn card preview, device switcher, publish simulator
-│   └── analytics.js        # Analytics charts, engagement metrics, activity log
-└── README.md
+
+│ ├── storage.js
+│ ├── utils.js
+│ ├── ui.js
+│ ├── topicEngine.js
+│ ├── library.js
+│ ├── calendar.js
+│ ├── linkedinPreview.js
+│ └── analytics.js
 ```
 
 ---
 
-## 🔧 How It Works
+# 📱 Responsive Design
 
-### State & Data Flow
-```
-LocalStorage ←→ app.js (State) → Module renderers → DOM
-```
-1. On load → reads LocalStorage (or seeds 5 sample articles with dynamic real dates)
-2. Every write → saves to LocalStorage → triggers full view refresh
-3. All modules are IIFE window-namespaced (`window.TopicEngine`, `window.UI`, etc.)
+### Mobile
 
-### Duplicate Detection Algorithm
-```js
-// Title: exact lowercase match → blocked
-// Content: Jaccard(word-level) * 0.6 + Jaccard(bigram) * 0.4 > 0.85 → blocked
-calculateSimilarity(textA, textB)
-```
+- Hamburger Sidebar
+- Touch Optimized
 
-### Dynamic Calendar Dates
-```js
-// All seed data uses offsets from real Today:
-function offsetDate(days) { return new Date(TODAY + days days); }
-// e.g., offsetDate(2) = 2 days from now
-```
+### Tablet
+
+- Two Column Layout
+
+### Desktop
+
+- Fixed Sidebar
+- Multi Panel Dashboard
 
 ---
 
-## 📱 Responsive Design
-
-| Breakpoint | Layout |
-|---|---|
-| < 640px (Mobile) | Hamburger sidebar drawer, stacked cards, touch-friendly |
-| 640–1024px (Tablet) | Collapsible sidebar, 2-col grids |
-| > 1024px (Desktop) | Full fixed sidebar, 3-col grids |
-
----
-
-## ⌨️ Keyboard Shortcuts
+# ⌨ Keyboard Shortcuts
 
 | Shortcut | Action |
-|---|---|
-| `Ctrl + N` | Open New Article modal |
-| `Ctrl + K` | Focus global search |
-| `Esc` | Close open modal |
+|-----------|---------|
+| Ctrl + N | New Article |
+| Ctrl + K | Search |
+| ESC | Close Modal |
 
 ---
 
-## 🎨 Design System
+# 🎨 UI Highlights
 
-- **Dark/Light Theme**: Toggle via moon/sun button in sidebar footer (saved to LocalStorage)
-- **Glassmorphism Cards**: `backdrop-filter: blur()` panels on dark gradient
-- **Color Tokens**: `--accent-primary`, `--accent-secondary`, `--text-muted` via CSS custom properties
-- **Micro-animations**: `@keyframes fadeInUp` on view transitions, card hover lifts, toast slide-in
-
----
-
-## 📦 LocalStorage Keys
-
-| Key | Description |
-|---|---|
-| `pp_articles` | All article objects (JSON array) |
-| `pp_theme` | Current theme preference (`dark` / `light`) |
+- 🌙 Dark / Light Theme
+- 💎 Glassmorphism Interface
+- 🎯 Micro Animations
+- 🚀 Smooth Transitions
+- 📱 Fully Responsive
+- ⚡ Fast Performance
 
 ---
 
-## 🤝 Contributing
+# 💾 Local Storage
 
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feature/my-feature`
-3. Commit changes: `git commit -m 'feat: add my feature'`
-4. Push and open a Pull Request
-
----
-
-## 📄 License
-
-MIT License — free to use, modify, and distribute.
+| Key | Purpose |
+|------|----------|
+| pp_articles | Articles Database |
+| pp_theme | Theme Settings |
 
 ---
 
-*Built with ❤️ using pure HTML, CSS, and Vanilla JavaScript — no frameworks, no build tools.*
+# 🚀 Installation
+
+```bash
+git clone https://github.com/ipriyxtech-svg/content-calendar-publisher.git
+
+cd content-calendar-publisher
+```
+
+Run
+
+```bash
+python -m http.server 3000
+```
+
+or
+
+```bash
+npx serve .
+```
+
+or
+
+```text
+Open index.html using Live Server
+```
+
+---
+
+# 🌐 Live Demo
+
+https://content-calendar-publisher.vercel.app
+
+---
+
+# 📸 Screenshots
+
+| Dashboard | Calendar | Analytics | Library | LinkedIn Preview |
+|-----------|----------|-----------|----------|------------------|
+| 📷 | 📷 | 📷 | 📷 | 📷 |
+
+---
+
+# 🚀 Future Improvements
+
+- LinkedIn API Integration
+- OpenAI Content Generator
+- Multi-user Collaboration
+- Team Workspace
+- Cloud Database
+- Email Notifications
+- Google Calendar Sync
+- AI Topic Suggestions
+- SEO Optimization
+- Social Media Scheduler
+
+---
+
+# 📚 Learning Outcomes
+
+- SPA Architecture
+- Modular JavaScript
+- LocalStorage Management
+- Calendar Algorithms
+- NLP Similarity Matching
+- Analytics Dashboard
+- Responsive Design
+- Enterprise UI Design
+
+---
+
+# 👨‍💻 Developer
+
+## Priyanshu Rai
+
+💻 Full Stack Developer
+
+🤖 AI / Machine Learning Engineer
+
+⛓ Blockchain & Web3 Developer
+
+☁ Cloud & DevOps Enthusiast
+
+🌐 Portfolio
+
+https://portfolio-theta-gold-qbsedt4h1o.vercel.app
+
+🐙 GitHub
+
+https://github.com/ipriyxtech-svg
+
+---
+
+<div align="center">
+
+## ⭐ If you found this project useful, don't forget to Star ⭐
+
+Made with ❤️ by **Priyanshu Rai**
+
+</div>
